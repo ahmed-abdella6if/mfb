@@ -5,12 +5,30 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      /*
+       * M.F.B colour system — change values here, not in components.
+       * Dark tiers: ink (heroes, footer) › charcoal (content sections) › slate (raised cards on dark).
+       * Light tiers: white › mist (soft sections) › smoke (stronger sections, card wells).
+       * Accent: a muted brass used sparingly for rules, icons and key highlights.
+       */
       colors: {
         ink: '#0A0A0A',
         charcoal: '#171717',
+        slate: '#232323',
         graphite: '#333333',
-        steel: '#777777',
+        steel: '#666666', // secondary text — passes WCAG AA on white, mist and smoke
         mist: '#F3F3F3',
+        smoke: '#E7E7E5',
+        accent: {
+          DEFAULT: '#B08D57', // rules, icons, borders (non-text)
+          light: '#D8C29C', // text & icons on dark backgrounds
+          dark: '#7A5F33', // small text on light backgrounds
+        },
+      },
+      boxShadow: {
+        card: '0 1px 2px rgba(10,10,10,0.04), 0 8px 24px -16px rgba(10,10,10,0.18)',
+        lift: '0 2px 4px rgba(10,10,10,0.04), 0 28px 60px -28px rgba(10,10,10,0.42)',
+        deep: '0 40px 90px -40px rgba(0,0,0,0.65)',
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],

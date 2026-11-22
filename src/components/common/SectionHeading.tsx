@@ -25,13 +25,13 @@ export function SectionHeading({
     >
       <div className={cn(align === 'left' && 'max-w-2xl')}>
         {eyebrow && (
-          <p className={cn('eyebrow flex items-center gap-3', align === 'center' && 'justify-center', light && 'text-white/55')}>
-            <span className={cn('h-px w-8', light ? 'bg-white/40' : 'bg-steel/60')} aria-hidden="true" />
+          <p className={cn('eyebrow flex items-center gap-3', align === 'center' && 'justify-center', light && 'text-accent-light')}>
+            <span className="eyebrow-rule" aria-hidden="true" />
             {eyebrow}
           </p>
         )}
         <H className={cn('h2 mt-4 text-balance', light && 'text-white')}>{title}</H>
-        {description && <p className={cn('lead mt-5 text-pretty', light && 'text-white/65')}>{description}</p>}
+        {description && <p className={cn('lead mt-5 text-pretty', light && 'text-white/70')}>{description}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </Reveal>

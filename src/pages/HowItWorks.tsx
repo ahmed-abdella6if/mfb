@@ -23,7 +23,7 @@ export default function HowItWorks() {
         description={page.description}
         image={images.process}
       >
-        <ButtonLink to="/book-a-call" size="lg" arrow>
+        <ButtonLink to="/book-a-call" size="lg" variant="light" arrow>
           Book a 15-minute call
         </ButtonLink>
       </PageHero>
@@ -45,7 +45,7 @@ export default function HowItWorks() {
       </section>
 
       {content.why.length > 0 && (
-        <section className="section border-t border-black/10 bg-mist">
+        <section className="section surface-smoke">
           <div className="container-site">
             <SectionHeading eyebrow={copy.why_preview.eyebrow} title={copy.why_preview.headline} />
             <div className="mt-14 border border-black/10">

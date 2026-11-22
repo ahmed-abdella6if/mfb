@@ -45,7 +45,7 @@ export default function Contact() {
               <span className="flex h-14 w-14 items-center justify-center bg-white text-ink">
                 <CalendarCheck className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
               </span>
-              <p className="eyebrow mt-10 text-white/55">Fastest way to reach us</p>
+              <p className="eyebrow mt-10">Fastest way to reach us</p>
               <h2 className="mt-4 font-display text-3xl leading-tight text-white sm:text-4xl">{s.content.booking.headline}</h2>
               <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-white/70">{page.how_to_reach}</p>
               <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-white/80">
@@ -62,7 +62,7 @@ export default function Contact() {
           </Reveal>
 
           {/* Direct details */}
-          <Reveal delay={100} className="flex flex-col border border-black/10 bg-white p-8 sm:p-12 lg:col-span-5">
+          <Reveal delay={100} className="card-light flex flex-col p-8 sm:p-12 lg:col-span-5">
             <p className="eyebrow">Contact details</p>
             <h2 className="mt-4 font-display text-3xl text-ink">{s.business_name}</h2>
             {details.length > 0 ? (

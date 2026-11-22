@@ -76,7 +76,7 @@ export function Header() {
   const linkCls = ({ isActive }: { isActive: boolean }) =>
     cn(
       'relative whitespace-nowrap px-1 py-2 text-[14px] font-medium transition-colors duration-200',
-      'after:absolute after:inset-x-1 after:-bottom-0.5 after:h-px after:origin-left after:bg-ink after:transition-transform after:duration-300',
+      'after:absolute after:inset-x-1 after:-bottom-0.5 after:h-[2px] after:origin-left after:bg-accent after:transition-transform after:duration-300',
       isActive ? 'text-ink after:scale-x-100' : 'text-graphite hover:text-ink after:scale-x-0 hover:after:scale-x-100',
     );
 

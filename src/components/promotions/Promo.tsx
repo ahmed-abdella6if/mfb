@@ -44,10 +44,10 @@ export function AnnouncementBar() {
   return (
     <div className="dark-surface relative z-[60] bg-ink text-white" role="region" aria-label="Seasonal offer">
       <div className="container-site flex min-h-[44px] items-center justify-center gap-x-5 gap-y-1 py-2 pr-10 text-[12.5px] sm:text-[13px]">
-        <Ornament className="hidden h-2.5 w-2.5 shrink-0 text-white/60 sm:block" />
+        <Ornament className="hidden h-2.5 w-2.5 shrink-0 text-accent-light sm:block" />
         <p className="text-center text-white/85">
           <span className="font-medium text-white">{text}</span>
-          <span className="hidden text-white/55 md:inline"> · Ends {formatOfferDate(promo.ends_at)}</span>
+          <span className="hidden text-white/65 md:inline"> · Ends {formatOfferDate(promo.ends_at)}</span>
         </p>
         {promo.show_countdown && <Countdown endsAt={promo.ends_at} variant="inline" className="hidden text-[12px] text-white/70 lg:inline-flex" />}
         {isInternal(promo.cta_href) ? (
@@ -72,7 +72,7 @@ export function AnnouncementBar() {
           }
           setDismissed(true);
         }}
-        className="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-white/55 transition hover:text-white"
+        className="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-white/65 transition hover:text-white"
         aria-label="Dismiss announcement"
       >
         <X className="h-4 w-4" />
@@ -87,7 +87,7 @@ export function PromoSection() {
   if (!promo) return null;
 
   return (
-    <section className="dark-surface relative isolate overflow-hidden bg-ink text-white" aria-labelledby="promo-heading">
+    <section className="surface-charcoal relative isolate overflow-hidden" aria-labelledby="promo-heading">
       {/* Subtle festive detail: fine grid + a few faint stars */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:120px_100%]" />
       <Ornament className="absolute right-[8%] top-16 -z-10 h-6 w-6 text-white/10" />
@@ -96,8 +96,8 @@ export function PromoSection() {
 
       <div className="container-site grid gap-14 py-20 sm:py-24 lg:grid-cols-12 lg:gap-12 lg:py-28">
         <Reveal className="lg:col-span-7">
-          <p className="eyebrow flex items-center gap-3 text-white/60">
-            <Ornament className="h-2.5 w-2.5 text-white/70" />
+          <p className="eyebrow flex items-center gap-3">
+            <Ornament className="h-2.5 w-2.5 text-accent" />
             {promo.eyebrow || promo.name}
           </p>
           <h2 id="promo-heading" className="h2 mt-5 text-balance text-white lg:text-[3.25rem]">
@@ -105,7 +105,7 @@ export function PromoSection() {
           </h2>
           <div className="mt-7 max-w-2xl space-y-4">
             {paragraphs(promo.description).map((p, i) => (
-              <p key={i} className={cn('leading-relaxed', i === 0 ? 'text-lg text-white/85' : 'text-[15.5px] text-white/60')}>
+              <p key={i} className={cn('leading-relaxed', i === 0 ? 'text-lg text-white/85' : 'text-[15.5px] text-white/70')}>
                 {p}
               </p>
             ))}
@@ -126,10 +126,10 @@ export function PromoSection() {
             <p className="text-[11px] font-semibold uppercase tracking-eyebrow text-white/50">Offer ends {formatOfferDate(promo.ends_at)}</p>
             {promo.show_countdown && <Countdown endsAt={promo.ends_at} className="mt-5" />}
             {promo.expiration_message && <p className="mt-6 text-[15px] leading-relaxed text-white/75">{promo.expiration_message}</p>}
-            <ButtonLink to={promo.cta_href} variant="light" size="lg" arrow className="mt-8 w-full">
+            <ButtonLink to={promo.cta_href} variant="accent" size="lg" arrow className="mt-8 w-full">
               {promo.cta_label}
             </ButtonLink>
-            {promo.terms_note && <p className="mt-5 text-[12.5px] leading-relaxed text-white/45">{promo.terms_note}</p>}
+            {promo.terms_note && <p className="mt-5 text-[12.5px] leading-relaxed text-white/60">{promo.terms_note}</p>}
           </div>
         </Reveal>
       </div>
@@ -146,20 +146,20 @@ export function PromoBanner({ page, className }: { page: 'packages' | 'services'
 
 function PromoStrip({ promo, className }: { promo: Promotion; className?: string }) {
   return (
-    <Reveal className={cn('dark-surface relative overflow-hidden bg-ink text-white', className)}>
+    <Reveal className={cn('surface-charcoal relative overflow-hidden border-l-[3px] border-accent shadow-deep', className)}>
       <Ornament className="absolute -right-3 -top-3 h-20 w-20 text-white/[0.04]" />
       <div className="relative grid gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
-          <p className="eyebrow flex items-center gap-2.5 text-white/55">
-            <Ornament className="h-2.5 w-2.5 text-white/70" /> {promo.eyebrow || promo.name}
+          <p className="eyebrow flex items-center gap-2.5">
+            <Ornament className="h-2.5 w-2.5 text-accent" /> {promo.eyebrow || promo.name}
           </p>
           <h2 className="mt-3 font-display text-2xl leading-snug text-white sm:text-3xl">{promo.headline}</h2>
           {promo.expiration_message && <p className="mt-3 text-[15px] text-white/65">{promo.expiration_message}</p>}
-          {promo.terms_note && <p className="mt-2 text-[12.5px] text-white/45">{promo.terms_note}</p>}
+          {promo.terms_note && <p className="mt-2 text-[12.5px] text-white/60">{promo.terms_note}</p>}
         </div>
         <div className="flex flex-col gap-5 lg:col-span-5 lg:items-end">
           {promo.show_countdown && <Countdown endsAt={promo.ends_at} className="[&>div]:min-w-[60px]" />}
-          <ButtonLink to={promo.cta_href} variant="light" arrow className="w-full sm:w-auto">
+          <ButtonLink to={promo.cta_href} variant="accent" arrow className="w-full sm:w-auto">
             {promo.cta_label}
           </ButtonLink>
         </div>
@@ -186,7 +186,7 @@ export function PromoNote({ page, serviceSlug, tone = 'light', className }: {
     <div
       className={cn(
         'flex items-start gap-3 border px-4 py-3.5 text-[14px] leading-relaxed',
-        tone === 'dark' ? 'border-white/15 text-white/75' : 'border-black/10 bg-white text-graphite',
+        tone === 'dark' ? 'border-accent/40 bg-white/[0.04] text-white/80' : 'border-black/10 border-l-accent border-l-[3px] bg-white text-graphite shadow-card',
         className,
       )}
     >

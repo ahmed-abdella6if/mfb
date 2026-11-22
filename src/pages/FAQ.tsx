@@ -39,11 +39,11 @@ export default function FAQ() {
             )}
           </div>
           <Reveal className="lg:col-span-4">
-            <div className="dark-surface bg-ink p-8 text-white lg:sticky lg:top-32">
-              <p className="eyebrow text-white/50">Still have questions?</p>
+            <div className="dark-surface border-t-[3px] border-accent bg-ink p-8 text-white shadow-deep lg:sticky lg:top-32">
+              <p className="eyebrow">Still have questions?</p>
               <p className="mt-4 font-display text-2xl leading-snug">Talk to us on a free 15-minute call.</p>
-              <p className="mt-4 text-[15px] leading-relaxed text-white/65">No obligation. Tailored pricing. Straight answers, no pressure.</p>
-              <ButtonLink to="/book-a-call" variant="light" className="mt-8 w-full" arrow>
+              <p className="mt-4 text-[15px] leading-relaxed text-white/75">No obligation. Tailored pricing. Straight answers, no pressure.</p>
+              <ButtonLink to="/book-a-call" variant="accent" className="mt-8 w-full" arrow>
                 Schedule a 15-Min Call
               </ButtonLink>
               <ButtonLink to="/contact" variant="outline-light" className="mt-3 w-full">

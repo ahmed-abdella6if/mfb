@@ -15,18 +15,18 @@ export default function WhyMFB() {
     <>
       <Seo page="why-mfb" />
       <PageHero crumbs={[{ label: 'Why M.F.B' }]} eyebrow={page.eyebrow} title={page.headline} description={about.body}>
-        <ButtonLink to="/book-a-call" size="lg" arrow>
+        <ButtonLink to="/book-a-call" size="lg" variant="light" arrow>
           Schedule a 15-Min Call
         </ButtonLink>
       </PageHero>
 
       <section className="section">
-        <div className="container-site space-y-px border border-black/10 bg-black/10">
+        <div className="container-site space-y-px border border-black/[0.12] bg-black/[0.12] shadow-card">
           {content.why.map((w, i) => (
-            <Reveal key={w.id} className="grid gap-8 bg-white p-8 sm:p-12 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-16">
+            <Reveal key={w.id} className="group grid gap-8 bg-white p-8 transition-colors duration-500 hover:bg-mist sm:p-12 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-16">
               <div className="flex items-center gap-6 lg:col-span-5">
-                <span className="font-display text-6xl text-black/10 lg:text-7xl">{String(i + 1).padStart(2, '0')}</span>
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center bg-ink text-white">
+                <span className="font-display text-6xl text-accent lg:text-7xl">{String(i + 1).padStart(2, '0')}</span>
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center bg-ink text-accent-light shadow-card">
                   <Icon name={w.icon} className="h-6 w-6" strokeWidth={1.4} />
                 </span>
               </div>

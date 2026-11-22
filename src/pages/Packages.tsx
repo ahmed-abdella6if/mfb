@@ -40,9 +40,9 @@ export default function Packages() {
           )}
 
           {copy.packages_page.note && (
-            <Reveal className="mt-16 flex flex-col items-start gap-5 border border-black/10 bg-mist p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <Reveal className="mt-16 flex flex-col items-start gap-5 card-light border-l-[3px] border-l-accent p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
               <p className="flex items-start gap-3 text-[15px] text-graphite">
-                <Info className="mt-0.5 h-5 w-5 shrink-0 text-ink" aria-hidden="true" />
+                <Info className="mt-0.5 h-5 w-5 shrink-0 text-accent-dark" aria-hidden="true" />
                 {copy.packages_page.note}
               </p>
               <ButtonLink to="/book-a-call" arrow className="shrink-0">
@@ -54,7 +54,7 @@ export default function Packages() {
       </section>
 
       {pricingFaq.length > 0 && (
-        <section className="section border-t border-black/10 bg-mist pt-20">
+        <section className="section surface-smoke pt-20">
           <div className="container-site grid gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-4">
               <p className="eyebrow">Pricing questions</p>

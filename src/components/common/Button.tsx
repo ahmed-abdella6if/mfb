@@ -3,18 +3,33 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import { cn, isInternal } from '../../lib/utils';
 
-type Variant = 'primary' | 'secondary' | 'light' | 'outline-light' | 'link';
+/**
+ * primary        – solid ink: main action on light backgrounds
+ * secondary      – white with ink outline: alternative action on light backgrounds
+ * light          – solid white: main action on dark backgrounds (warms to brass on hover)
+ * outline-light  – white outline: alternative action on dark backgrounds
+ * accent         – brass: reserved for the highest-intent CTAs (booking, offers)
+ * link           – text link with brass underline
+ */
+type Variant = 'primary' | 'secondary' | 'light' | 'outline-light' | 'accent' | 'link';
 type Size = 'md' | 'lg' | 'sm';
 
 const base =
-  'group relative inline-flex items-center justify-center gap-2.5 font-medium tracking-[0.01em] transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap';
+  'group relative inline-flex items-center justify-center gap-2.5 font-medium tracking-[0.01em] transition-all duration-300 ' +
+  'active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 disabled:active:translate-y-0 whitespace-nowrap';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-ink text-white hover:bg-graphite active:bg-charcoal shadow-[0_1px_0_rgba(255,255,255,0.08)_inset]',
-  secondary: 'border border-ink/80 text-ink hover:bg-ink hover:text-white',
-  light: 'bg-white text-ink hover:bg-mist',
-  'outline-light': 'border border-white/40 text-white hover:border-white hover:bg-white hover:text-ink',
-  link: 'text-ink underline-offset-[6px] hover:underline px-0 py-0',
+  primary:
+    'bg-ink text-white shadow-[0_10px_24px_-12px_rgba(10,10,10,0.6)] hover:-translate-y-0.5 hover:bg-slate hover:shadow-[0_18px_34px_-14px_rgba(10,10,10,0.6)] active:bg-black active:shadow-none',
+  secondary:
+    'border border-ink bg-white text-ink hover:-translate-y-0.5 hover:bg-ink hover:text-white active:bg-charcoal',
+  light:
+    'bg-white text-ink shadow-[0_10px_30px_-14px_rgba(0,0,0,0.7)] hover:-translate-y-0.5 hover:bg-accent-light active:bg-accent',
+  'outline-light':
+    'border border-white/40 text-white hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:bg-white/15',
+  accent:
+    'bg-accent text-ink shadow-[0_12px_30px_-14px_rgba(176,141,87,0.75)] hover:-translate-y-0.5 hover:bg-accent-light active:bg-accent',
+  link: 'text-ink underline decoration-accent decoration-1 underline-offset-[6px] hover:decoration-2 px-0 py-0 active:translate-y-0',
 };
 
 const sizes: Record<Size, string> = {

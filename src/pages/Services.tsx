@@ -23,7 +23,7 @@ export default function Services() {
         description={page.description}
         image={images.services}
       >
-        <ButtonLink to="/book-a-call" size="lg" arrow>
+        <ButtonLink to="/book-a-call" size="lg" variant="light" arrow>
           Schedule a 15-Min Call
         </ButtonLink>
       </PageHero>
@@ -39,7 +39,7 @@ export default function Services() {
           {content.services.length === 0 ? (
             <p className="mt-14 text-graphite">Our services are being updated. Please check back shortly or book a call.</p>
           ) : (
-            <div className="mt-16 grid gap-px border border-black/10 bg-black/10 md:grid-cols-2">
+            <div className="mt-16 grid gap-px border border-black/[0.12] bg-black/[0.12] shadow-card md:grid-cols-2">
               {content.services.map((s, i) => (
                 <Reveal key={s.id} delay={i * 70}>
                   <ServiceCard service={s} index={i} detailed />
@@ -50,11 +50,11 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="section border-t border-black/10 bg-mist">
+      <section className="section surface-smoke">
         <div className="container-site grid gap-10 lg:grid-cols-2 lg:items-center">
           <Reveal>
             <p className="eyebrow flex items-center gap-3">
-              <span className="h-px w-8 bg-steel/60" aria-hidden="true" />
+              <span className="eyebrow-rule" aria-hidden="true" />
               {copy.packages_preview.eyebrow}
             </p>
             <h2 className="h2 mt-4 text-balance">{copy.packages_preview.headline}</h2>

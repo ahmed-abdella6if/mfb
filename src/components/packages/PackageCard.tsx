@@ -15,15 +15,15 @@ export function PackageCard({ pkg, compact = false }: { pkg: Package; compact?: 
       className={cn(
         'relative flex h-full flex-col p-8 transition-all duration-500 sm:p-10',
         featured
-          ? 'dark-surface bg-ink text-white shadow-[0_40px_90px_-40px_rgba(0,0,0,0.6)] lg:-my-4 lg:py-14'
-          : 'border border-black/10 bg-white hover:-translate-y-1 hover:border-black/25 hover:shadow-[0_24px_60px_-28px_rgba(10,10,10,0.3)]',
+          ? 'dark-surface z-10 border-t-[3px] border-accent bg-ink text-white shadow-deep lg:-my-4 lg:py-14'
+          : 'card-light card-light-hover',
       )}
     >
       {promoBadge && (
         <p
           className={cn(
             'mb-5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em]',
-            featured ? 'text-white/70' : 'text-graphite',
+            featured ? 'text-accent-light' : 'text-accent-dark',
           )}
         >
           <Ornament className="h-2.5 w-2.5" />
@@ -36,7 +36,7 @@ export function PackageCard({ pkg, compact = false }: { pkg: Package; compact?: 
           <span
             className={cn(
               'border px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em]',
-              featured ? 'border-white/30 text-white' : 'border-black/15 text-graphite',
+              featured ? 'border-accent-light/60 text-accent-light' : 'border-black/20 text-graphite',
             )}
           >
             {pkg.badge}
@@ -47,12 +47,12 @@ export function PackageCard({ pkg, compact = false }: { pkg: Package; compact?: 
       {pkg.show_price && pkg.price_label ? (
         <p className={cn('mt-6 font-display text-3xl', featured ? 'text-white' : 'text-ink')}>{pkg.price_label}</p>
       ) : (
-        <p className={cn('mt-6 text-[12px] font-semibold uppercase tracking-[0.16em]', featured ? 'text-white/50' : 'text-steel')}>
+        <p className={cn('mt-6 text-[12px] font-semibold uppercase tracking-[0.16em]', featured ? 'text-white/60' : 'text-steel')}>
           Custom quote
         </p>
       )}
 
-      <p className={cn('mt-4 text-[15px] leading-relaxed', featured ? 'text-white/70' : 'text-graphite')}>{pkg.description}</p>
+      <p className={cn('mt-4 text-[15px] leading-relaxed', featured ? 'text-white/75' : 'text-graphite')}>{pkg.description}</p>
 
       <ul className={cn('mt-8 space-y-3.5 border-t pt-8', featured ? 'border-white/10' : 'border-black/10')}>
         {features.map((f) => (
@@ -60,7 +60,7 @@ export function PackageCard({ pkg, compact = false }: { pkg: Package; compact?: 
             <span
               className={cn(
                 'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center',
-                featured ? 'bg-white text-ink' : 'bg-ink text-white',
+                featured ? 'bg-accent text-ink' : 'bg-ink text-accent-light',
               )}
             >
               <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
@@ -69,13 +69,13 @@ export function PackageCard({ pkg, compact = false }: { pkg: Package; compact?: 
           </li>
         ))}
         {hidden > 0 && (
-          <li className={cn('pl-8 text-[13px]', featured ? 'text-white/50' : 'text-steel')}>+ {hidden} more included</li>
+          <li className={cn('pl-8 text-[13px]', featured ? 'text-white/60' : 'text-steel')}>+ {hidden} more included</li>
         )}
       </ul>
 
       {!compact && pkg.perfect_for && (
-        <div className={cn('mt-8 p-5 text-[14px] leading-relaxed', featured ? 'bg-white/5 text-white/75' : 'bg-mist text-graphite')}>
-          <p className={cn('mb-1.5 text-[11px] font-semibold uppercase tracking-[0.16em]', featured ? 'text-white/50' : 'text-steel')}>
+        <div className={cn('mt-8 p-5 text-[14px] leading-relaxed', featured ? 'bg-white/[0.06] text-white/80' : 'bg-smoke/70 text-graphite')}>
+          <p className={cn('mb-1.5 text-[11px] font-semibold uppercase tracking-[0.16em]', featured ? 'text-accent-light' : 'text-accent-dark')}>
             Perfect for
           </p>
           {pkg.perfect_for}
@@ -83,7 +83,7 @@ export function PackageCard({ pkg, compact = false }: { pkg: Package; compact?: 
       )}
 
       <div className="mt-auto pt-10">
-        <ButtonLink to={pkg.cta_href || '/book-a-call'} variant={featured ? 'light' : 'primary'} className="w-full" arrow>
+        <ButtonLink to={pkg.cta_href || '/book-a-call'} variant={featured ? 'accent' : 'primary'} className="w-full" arrow>
           {pkg.cta_label}
         </ButtonLink>
       </div>

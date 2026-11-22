@@ -29,7 +29,7 @@ export default function PrivacyPolicy() {
                 <ol className="mt-5 space-y-2.5 border-l border-black/10">
                   {p.sections.map((sec) => (
                     <li key={sec.heading}>
-                      <a href={`#${slugify(sec.heading)}`} className="-ml-px block border-l border-transparent pl-4 text-[13.5px] text-steel transition hover:border-ink hover:text-ink">
+                      <a href={`#${slugify(sec.heading)}`} className="-ml-px block border-l border-transparent pl-4 text-[13.5px] text-steel transition hover:border-accent hover:text-ink">
                         {sec.heading}
                       </a>
                     </li>
@@ -52,7 +52,7 @@ export default function PrivacyPolicy() {
               </section>
             ))}
             {(s.contact_email || s.phone) && (
-              <div className="mt-12 bg-mist p-6 text-[15px] text-graphite">
+              <div className="mt-12 border-l-[3px] border-accent bg-smoke p-6 text-[15px] text-graphite">
                 Questions? Contact {s.company_name}
                 {s.contact_email && (
                   <>

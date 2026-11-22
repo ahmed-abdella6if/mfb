@@ -22,8 +22,8 @@
     outline: 2px solid #0a0a0a;
     outline-offset: 3px;
   }
-  .dark-surface :focus-visible {
-    outline-color: #ffffff;
+  :is(.dark-surface, .surface-ink, .surface-charcoal) :focus-visible {
+    outline-color: #d8c29c;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -46,6 +46,55 @@
   .eyebrow {
     @apply text-[11px] font-semibold uppercase tracking-eyebrow text-steel;
   }
+  :where(.dark-surface, .surface-ink, .surface-charcoal) .eyebrow {
+    @apply text-accent-light;
+  }
+  /* Short brass rule that precedes eyebrows */
+  .eyebrow-rule {
+    @apply h-px w-8 bg-accent;
+  }
+
+  /* ---- Section surfaces (alternate these for rhythm) ---- */
+  .surface-ink {
+    @apply bg-ink text-white;
+  }
+  .surface-charcoal {
+    @apply bg-charcoal text-white;
+  }
+  .surface-mist {
+    @apply border-y border-black/[0.06] bg-mist;
+  }
+  .surface-smoke {
+    @apply border-y border-black/[0.07] bg-smoke;
+  }
+  /* Secondary text on dark surfaces (≥ 7:1 on ink) */
+  .text-muted-dark {
+    @apply text-white/70;
+  }
+  .text-faint-dark {
+    @apply text-white/60;
+  }
+
+  /* ---- Cards ---- */
+  .card-light {
+    @apply border border-black/[0.09] bg-white shadow-card transition duration-300;
+  }
+  .card-light-hover {
+    @apply hover:-translate-y-1 hover:border-black/20 hover:shadow-lift;
+  }
+  .card-dark {
+    @apply border border-white/[0.1] bg-slate transition duration-300;
+  }
+  .card-dark-hover {
+    @apply hover:-translate-y-1 hover:border-accent/50 hover:bg-[#282828];
+  }
+  /* Icon tile used on cards and feature lists */
+  .icon-tile {
+    @apply flex items-center justify-center bg-ink text-accent-light transition-colors duration-300;
+  }
+  :where(.dark-surface, .surface-ink, .surface-charcoal) .icon-tile {
+    @apply border border-white/10 bg-white/[0.06];
+  }
   .display {
     @apply font-display font-semibold tracking-[-0.01em] text-ink;
   }
@@ -67,12 +116,6 @@
   .hairline {
     @apply border-black/10;
   }
-  .card {
-    @apply border border-black/10 bg-white transition duration-300;
-  }
-  .card-hover {
-    @apply hover:-translate-y-1 hover:border-black/25 hover:shadow-[0_24px_60px_-28px_rgba(10,10,10,0.35)];
-  }
   .img-mono {
     filter: grayscale(100%) contrast(1.05);
   }
@@ -82,7 +125,7 @@
     @apply mb-2 block text-[13px] font-medium text-charcoal;
   }
   .field-input {
-    @apply block w-full border border-black/15 bg-white px-4 py-3 text-[15px] text-ink placeholder:text-steel/70
+    @apply block w-full border border-black/20 bg-white px-4 py-3 text-[15px] text-ink placeholder:text-steel/70
       transition focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink disabled:bg-mist;
   }
   .field-input[aria-invalid='true'] {

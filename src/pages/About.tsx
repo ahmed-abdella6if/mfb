@@ -22,7 +22,7 @@ export default function About() {
         description={about.intro}
         image={images.about}
       >
-        <ButtonLink to="/book-a-call" size="lg" arrow>
+        <ButtonLink to="/book-a-call" size="lg" variant="light" arrow>
           Schedule a 15-Min Call
         </ButtonLink>
       </PageHero>
@@ -32,7 +32,7 @@ export default function About() {
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <p className="eyebrow flex items-center gap-3">
-              <span className="h-px w-8 bg-steel/60" aria-hidden="true" />
+              <span className="eyebrow-rule" aria-hidden="true" />
               Our focus
             </p>
             <h2 className="h2 mt-4 text-balance">Helping real estate professionals focus on closing deals</h2>
@@ -45,7 +45,7 @@ export default function About() {
       </section>
 
       {/* Highlights */}
-      <section className="section dark-surface bg-ink text-white">
+      <section className="section surface-charcoal">
         <div className="container-site">
           <SectionHeading tone="light" eyebrow="Why clients choose us" title={about.highlights_title} />
           <ol className="mt-16 border-t border-white/10">
@@ -56,9 +56,9 @@ export default function About() {
                 delay={i * 60}
                 className="grid gap-4 border-b border-white/10 py-9 sm:grid-cols-12 sm:items-baseline sm:gap-8"
               >
-                <span className="font-display text-sm text-white/35 sm:col-span-1">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-display text-sm text-accent sm:col-span-1">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="font-display text-2xl text-white sm:col-span-5">{h.title}</h3>
-                <p className="text-[15.5px] leading-relaxed text-white/65 sm:col-span-6">{h.description}</p>
+                <p className="text-[15.5px] leading-relaxed text-white/75 sm:col-span-6">{h.description}</p>
               </Reveal>
             ))}
           </ol>
@@ -67,14 +67,14 @@ export default function About() {
 
       {/* Audiences */}
       {copy.audiences.length > 0 && (
-        <section className="section bg-mist">
+        <section className="section surface-smoke">
           <div className="container-site">
             <SectionHeading eyebrow="Our clients" title={about.audiences_title} />
-            <ul className="mt-14 grid gap-px border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-5">
+            <ul className="mt-14 grid gap-px border border-black/[0.12] bg-black/[0.12] shadow-card sm:grid-cols-2 lg:grid-cols-5">
               {copy.audiences.map((a, i) => (
-                <Reveal as="li" key={a} delay={i * 60} className="bg-white p-8">
-                  <span className="font-display text-sm text-steel">{String(i + 1).padStart(2, '0')}</span>
-                  <p className="mt-6 font-display text-xl leading-snug text-ink">{a}</p>
+                <Reveal as="li" key={a} delay={i * 60} className="group bg-white p-8 transition-colors duration-300 hover:bg-charcoal">
+                  <span className="font-display text-sm text-accent-dark">{String(i + 1).padStart(2, '0')}</span>
+                  <p className="mt-6 font-display text-xl leading-snug text-ink transition-colors duration-300 group-hover:text-white">{a}</p>
                 </Reveal>
               ))}
             </ul>
@@ -94,7 +94,7 @@ export default function About() {
               </ButtonLink>
             }
           />
-          <div className="mt-14 grid gap-px border border-black/10 bg-black/10 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-px border border-black/[0.12] bg-black/[0.12] shadow-card md:grid-cols-2 lg:grid-cols-4">
             {content.services.map((s, i) => (
               <ServiceCard key={s.id} service={s} index={i} />
             ))}

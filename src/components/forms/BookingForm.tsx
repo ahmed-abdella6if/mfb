@@ -102,7 +102,7 @@ export function BookingForm() {
 
   if (status === 'success') {
     return (
-      <div className="animate-fade-up border border-black/10 bg-white p-8 sm:p-12" role="status" aria-live="polite">
+      <div className="animate-fade-up border-t-[3px] border-accent bg-white p-8 shadow-deep sm:p-12" role="status" aria-live="polite">
         <span className="flex h-14 w-14 items-center justify-center bg-ink text-white">
           <CheckCircle2 className="h-7 w-7" strokeWidth={1.6} aria-hidden="true" />
         </span>
@@ -133,7 +133,7 @@ export function BookingForm() {
   const busy = status === 'submitting';
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="relative border border-black/10 bg-white p-6 sm:p-10" aria-describedby="form-note">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="relative border-t-[3px] border-accent bg-white p-6 shadow-deep sm:p-10" aria-describedby="form-note">
       <div className="mb-8 flex items-end justify-between gap-4 border-b border-black/10 pb-6">
         <div>
           <h2 className="font-display text-2xl text-ink">Your details</h2>
@@ -259,7 +259,7 @@ export function BookingForm() {
         <p className="max-w-sm text-[13px] leading-relaxed text-steel">
           Submitting this form sends a request — your meeting is confirmed only once we email you.
         </p>
-        <Button type="submit" size="lg" loading={busy} arrow className="w-full sm:w-auto">
+        <Button type="submit" size="lg" variant="accent" loading={busy} arrow className="w-full sm:w-auto">
           {busy ? 'Sending…' : copy.submit_label}
         </Button>
       </div>
