@@ -47,9 +47,9 @@ export function AnnouncementBar() {
         <Ornament className="hidden h-2.5 w-2.5 shrink-0 text-accent-light sm:block" />
         <p className="text-center text-white/85">
           <span className="font-medium text-white">{text}</span>
-          <span className="hidden text-white/65 md:inline"> · Ends {formatOfferDate(promo.ends_at)}</span>
+          <span className="hidden text-white/65 xl:inline"> · Ends {formatOfferDate(promo.ends_at)}</span>
         </p>
-        {promo.show_countdown && <Countdown endsAt={promo.ends_at} variant="inline" className="hidden text-[12px] text-white/70 lg:inline-flex" />}
+        {promo.show_countdown && <Countdown endsAt={promo.ends_at} variant="inline" className="hidden text-[12px] text-white/70 xl:inline-flex" />}
         {isInternal(promo.cta_href) ? (
           <Link to={promo.cta_href} className={cn(linkCls, 'hidden sm:inline-flex')}>
             {promo.cta_label} <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -90,12 +90,12 @@ export function PromoSection() {
     <section className="surface-charcoal relative isolate overflow-hidden" aria-labelledby="promo-heading">
       {/* Subtle festive detail: fine grid + a few faint stars */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:120px_100%]" />
-      <Ornament className="absolute right-[8%] top-16 -z-10 h-6 w-6 text-white/10" />
-      <Ornament className="absolute right-[22%] top-40 -z-10 h-3 w-3 text-white/15" />
-      <Ornament className="absolute bottom-20 left-[46%] -z-10 h-4 w-4 text-white/[0.07]" />
+      <Ornament className="absolute right-[8%] top-16 -z-10 hidden h-6 w-6 text-white/10 lg:block" />
+      <Ornament className="absolute right-[22%] top-40 -z-10 hidden h-3 w-3 text-white/15 lg:block" />
+      <Ornament className="absolute bottom-20 left-[46%] -z-10 hidden h-4 w-4 text-white/[0.07] lg:block" />
 
-      <div className="container-site grid gap-14 py-20 sm:py-24 lg:grid-cols-12 lg:gap-12 lg:py-28">
-        <Reveal className="lg:col-span-7">
+      <div className="container-site grid grid-cols-1 gap-12 py-16 sm:gap-14 sm:py-24 lg:grid-cols-12 lg:gap-12 lg:py-28">
+        <Reveal className="min-w-0 lg:col-span-7">
           <p className="eyebrow flex items-center gap-3">
             <Ornament className="h-2.5 w-2.5 text-accent" />
             {promo.eyebrow || promo.name}
@@ -113,7 +113,7 @@ export function PromoSection() {
           {promo.occasions.length > 0 && (
             <ul className="mt-9 flex flex-wrap gap-2" aria-label="Celebrating">
               {promo.occasions.map((o) => (
-                <li key={o} className="border border-white/15 px-3.5 py-1.5 text-[11.5px] font-medium uppercase tracking-[0.14em] text-white/70">
+                <li key={o} className="border border-white/15 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-white/75 sm:px-3.5 sm:text-[11.5px] sm:tracking-[0.14em]">
                   {o}
                 </li>
               ))}
@@ -121,9 +121,9 @@ export function PromoSection() {
           )}
         </Reveal>
 
-        <Reveal delay={120} className="lg:col-span-5 lg:self-center">
-          <div className="border border-white/12 bg-white/[0.03] p-7 sm:p-9">
-            <p className="text-[11px] font-semibold uppercase tracking-eyebrow text-white/50">Offer ends {formatOfferDate(promo.ends_at)}</p>
+        <Reveal delay={120} className="min-w-0 lg:col-span-5 lg:self-center">
+          <div className="border border-white/12 bg-white/[0.03] p-5 sm:p-9 lg:p-7 xl:p-9">
+            <p className="text-[11px] font-semibold uppercase tracking-eyebrow text-white/60">Offer ends {formatOfferDate(promo.ends_at)}</p>
             {promo.show_countdown && <Countdown endsAt={promo.ends_at} className="mt-5" />}
             {promo.expiration_message && <p className="mt-6 text-[15px] leading-relaxed text-white/75">{promo.expiration_message}</p>}
             <ButtonLink to={promo.cta_href} variant="accent" size="lg" arrow className="mt-8 w-full">
@@ -148,8 +148,8 @@ function PromoStrip({ promo, className }: { promo: Promotion; className?: string
   return (
     <Reveal className={cn('surface-charcoal relative overflow-hidden border-l-[3px] border-accent shadow-deep', className)}>
       <Ornament className="absolute -right-3 -top-3 h-20 w-20 text-white/[0.04]" />
-      <div className="relative grid gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-7">
+      <div className="relative grid grid-cols-1 gap-8 p-5 sm:p-10 lg:grid-cols-12 lg:items-center">
+        <div className="min-w-0 lg:col-span-7">
           <p className="eyebrow flex items-center gap-2.5">
             <Ornament className="h-2.5 w-2.5 text-accent" /> {promo.eyebrow || promo.name}
           </p>
@@ -157,8 +157,8 @@ function PromoStrip({ promo, className }: { promo: Promotion; className?: string
           {promo.expiration_message && <p className="mt-3 text-[15px] text-white/65">{promo.expiration_message}</p>}
           {promo.terms_note && <p className="mt-2 text-[12.5px] text-white/60">{promo.terms_note}</p>}
         </div>
-        <div className="flex flex-col gap-5 lg:col-span-5 lg:items-end">
-          {promo.show_countdown && <Countdown endsAt={promo.ends_at} className="[&>div]:min-w-[60px]" />}
+        <div className="flex min-w-0 flex-col gap-5 lg:col-span-5 lg:items-end">
+          {promo.show_countdown && <Countdown endsAt={promo.ends_at} className="lg:max-w-[20rem]" />}
           <ButtonLink to={promo.cta_href} variant="accent" arrow className="w-full sm:w-auto">
             {promo.cta_label}
           </ButtonLink>

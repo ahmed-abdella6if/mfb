@@ -15,6 +15,15 @@
   body {
     @apply bg-white font-sans text-charcoal;
   }
+  /*
+   * Grids that only define columns at larger breakpoints (e.g. `lg:grid-cols-3`)
+   * fall back to one implicit `auto` column on phones, which grows to fit wide
+   * content and pushes the page past the screen edge. Default every grid to a
+   * single column that can shrink; `grid-cols-*` utilities still override this.
+   */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   ::selection {
     @apply bg-ink text-white;
   }

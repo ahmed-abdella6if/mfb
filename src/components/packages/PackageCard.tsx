@@ -13,7 +13,7 @@ export function PackageCard({ pkg, compact = false }: { pkg: Package; compact?: 
   return (
     <article
       className={cn(
-        'relative flex h-full flex-col p-8 transition-all duration-500 sm:p-10',
+        'relative flex h-full min-w-0 flex-col p-6 transition-all duration-500 sm:p-10',
         featured
           ? 'dark-surface z-10 border-t-[3px] border-accent bg-ink text-white shadow-deep lg:-my-4 lg:py-14'
           : 'card-light card-light-hover',
@@ -30,7 +30,7 @@ export function PackageCard({ pkg, compact = false }: { pkg: Package; compact?: 
           {promoBadge}
         </p>
       )}
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <h3 className={cn('font-display text-[1.75rem] leading-none', featured ? 'text-white' : 'text-ink')}>{pkg.name}</h3>
         {pkg.badge && (
           <span

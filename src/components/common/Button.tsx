@@ -16,7 +16,7 @@ type Size = 'md' | 'lg' | 'sm';
 
 const base =
   'group relative inline-flex items-center justify-center gap-2.5 font-medium tracking-[0.01em] transition-all duration-300 ' +
-  'active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 disabled:active:translate-y-0 whitespace-nowrap';
+  'active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 disabled:active:translate-y-0 text-center leading-snug sm:whitespace-nowrap';
 
 const variants: Record<Variant, string> = {
   primary:
@@ -50,7 +50,7 @@ function Inner({ children, arrow }: { children: ReactNode; arrow?: boolean }) {
   return (
     <>
       <span>{children}</span>
-      {arrow && <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />}
+      {arrow && <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />}
     </>
   );
 }
