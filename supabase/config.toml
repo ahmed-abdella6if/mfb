@@ -1,0 +1,17 @@
+# Supabase CLI project config (only the parts this project customises).
+project_id = "mfb-llc"
+
+[auth]
+# No public registration — admins are invited from the Supabase dashboard.
+enable_signup = false
+
+[auth.email]
+enable_signup = false
+
+# The booking form is public: the function validates input itself and
+# uses the service role server-side, so it does not require a user JWT.
+[functions.submit-lead]
+verify_jwt = false
+
+[functions.retry-lead-email]
+verify_jwt = false
